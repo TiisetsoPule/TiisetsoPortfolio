@@ -1,0 +1,21 @@
+<div class="mainContainer gap3em" fxLayout="column" fxLayoutAlign="space-around center">
+    <div class="upper" fxLayout="column" fxLayoutAlign="center center">
+        <h1>PROJECTS</h1>
+        <div class="purpleDiv"></div>
+        <p class="textCenter">Skills grow, so will this profile.</p>
+    </div>
+    <div class="lower flex" *ngFor="let project of projects">
+        <div class="left">
+            <!-- <img src="../../../assets/Images/Untitled design (1).png" alt=""> -->
+            <img [src]="project.Image" alt="">
+        </div>
+        <div class="right" >
+            <h3>{{project.Title}}</h3>
+            <p>{{project.Summary}}</p>
+            <div class="btnDiv flex gap1em">
+                <button class="btnPurple" mat-flat-button routerLink="/casestudy">CASE STUDY</button>
+                <button class="btnPurple" mat-flat-button>LIVE SITE</button>
+            </div>
+        </div>
+    </div>
+</div>

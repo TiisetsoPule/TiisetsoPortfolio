@@ -1,0 +1,101 @@
+.mainContainer {
+    background-color: #fafafa;
+    height: 220vh;
+    margin-top: 0;
+    overflow-y: hidden;
+
+    .upper {
+        height: calc(120vh - 67px);
+        // background-color: pink;
+        width: 100%;
+        margin-top: 20%;
+
+        img {
+            width: 90%;
+            height: 100%;
+        }
+    }
+
+    .lower {
+        height: calc(220vh - 120vh + 400px);
+        // background-color: red;
+        width: 50%;
+
+        .aboutProject {
+            height: 40%;
+            margin-top: 110px;
+
+            h3 {
+                letter-spacing: 2px;
+            }
+        }
+
+        .toolsUsed {
+            width: 100%;
+            height: 40%;
+
+            .tools {
+                width: 60%;
+                height: 30%;
+
+                .myTool {
+                    background-color: lightgray;
+                    width: 60%;
+                    height: 90%;
+                    border-radius: 4px;
+                    color: #4a4343;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    // font-weight: bold;
+                }
+            }
+
+            .chart{
+                height: 35%;
+            }
+        }
+
+        .seeLive {
+            box-sizing: border-box;
+            // margin-bottom: 170%;
+            margin-bottom: 160px;
+
+            .btnDiv {
+                margin-bottom: 90%;
+
+                .btnPurple {
+                    font-weight: bold;
+                    font-size: 17px;
+                    background-color: #7843E9;
+                    color: white;
+                    height: 50px;
+                    width: 200px;
+                    box-shadow: 0 5px 15px 0 rgb(0 0 0 / 45%);
+                    // transition: transform .3s;
+                    margin-top: 2em;
+                }
+
+                .btnOutline {
+                    font-weight: bold;
+                    font-size: 17px;
+                    border: solid;
+                    border-color: #7843E9;
+                    border-width: 2px;
+                    color: black;
+                    height: 50px;
+                    width: 200px;
+                    box-shadow: 0 5px 15px 0 rgb(0 0 0 / 45%);
+                    transition: transform .5s;
+                    margin-top: 2em;
+                }
+
+                .btnOutline:hover{
+                    // transform: rotateY(45deg);
+                    transform: scale(0.5,0.5);
+                }
+
+            }
+        }
+    }
+}

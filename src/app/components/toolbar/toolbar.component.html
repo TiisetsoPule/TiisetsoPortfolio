@@ -1,0 +1,19 @@
+<mat-toolbar class="toolB flex gap1em">
+    <span></span>
+    <div class="leftSide test gap05em" fxLayout="row" fxLayoutAlign="center  center" hover-class="test">
+        <div class="pic flex center-center">
+            <img src="../../../assets/Images/profile-pic-8.png" alt="">
+        </div>
+        <div class="name flex center-center">
+            <p class="T">Tiisetso Pule</p>
+        </div>
+    </div>
+    <span class="flex1"></span>
+    <div class="rightSide flex gap4em" *ngFor="let menu of menuItems">
+        <div class="menu"><p><a (click)="scrollInToView(menu.id)">{{menu.label | uppercase}}</a></p></div>
+    </div>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+ </mat-toolbar>

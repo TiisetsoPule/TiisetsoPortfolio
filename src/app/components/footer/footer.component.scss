@@ -1,0 +1,67 @@
+.mainContainer{
+    background-color: black;
+    height: 61vh;
+    color: white;
+
+    .top{
+        height: 70%;
+        // background-color: red;
+        width: 100%;
+
+        .left{
+            width: 70%;
+            height: 100%;
+            
+            h3{
+                letter-spacing: 1px;
+            }
+
+            small{
+                font-size: 15px;
+            }
+        }
+
+        .right{
+            width: 30%;
+            height: 100%;
+
+            .socials{
+                width: 10%;
+                height: 10%;
+
+                img{
+                    height: 100%;
+                    width: 100%;
+                    color: white;
+                }
+            }
+        }
+    }
+
+    hr{
+        border: none;
+        height: 1px;
+        width: 90%;
+        color: #333;  /* old IE */
+        background-color: #ffffff57; /* Modern Browsers */
+    }
+
+    mat-divider{
+        color: white !important;
+        background-color: white !important;
+        height: 1px !important;
+    }
+
+    .bottom{
+        span{
+            text-decoration: underline;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-size: small;
+        }
+
+        .name:hover{
+            cursor: pointer;
+        }
+    }
+}

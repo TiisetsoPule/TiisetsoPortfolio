@@ -1,0 +1,55 @@
+.toolB {
+    height: 87px;
+    background-color: white;
+    font-family: inherit;
+    position: fixed;
+    z-index: 1;
+
+    .leftSide {
+        height: 80%;
+        width: 18%;
+
+        :hover {
+            color: #7843E9;
+            cursor: pointer;
+        }
+
+        .pic {
+            height: 96%;
+            width: 37%;
+
+            img {
+
+                height: 64%;
+                width: 60%;
+                border-radius: 50%;
+            }
+        }
+    }
+
+    .rightSide{
+        font-size: 15px;
+        font-weight: bold;
+
+        :hover{
+            color: #7843E9;
+            cursor: pointer;
+        }
+
+        .menu{
+
+                p{
+                   letter-spacing: 2px; 
+                }
+        }
+    }
+}
+
+// :hover .test{
+//     color: #7843E9;
+//     cursor: pointer;
+// }
+
+.leftSide:hover .T{
+    color: #7843E9;
+}
