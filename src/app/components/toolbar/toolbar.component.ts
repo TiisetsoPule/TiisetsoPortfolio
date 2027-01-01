@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-toolbar',
@@ -6,16 +6,23 @@ import { Component } from '@angular/core';
   styleUrls: ['./toolbar.component.scss']
 })
 export class ToolbarComponent {
-  menuItems: any[] = [
-    {label: 'home', id: 'home', route: '/home'},
-    {label: 'about', id: 'about', route: '/about'},
-    {label: 'projects', id: 'projects', route: '/projects'},
-    {label: 'contact', id: 'contact', route: '/contact'}
-  ]
+  items = ['Home', 'Projects', 'Skills', 'Contact'];
 
-  scrollInToView(id: any){
-    const element = document.getElementById(id)
-    console.log(element)
-    element?.scrollIntoView({behavior: 'smooth'})
+  menuOpen = false;
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
+  // Close dropdown if user resizes to desktop width
+  @HostListener('window:resize', ['$event'])
+  onResize(event: Event): void {
+    if ((event.target as Window).innerWidth >= 768) {
+      this.menuOpen = false;
+    }
   }
 }

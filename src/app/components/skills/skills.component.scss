@@ -1,0 +1,134 @@
+/* ─────────────────────────────────────────────────────────────────
+   TECH STACK SCROLLER
+   Animation is driven by JS (requestAnimationFrame) in the .ts file.
+   This file only handles layout and visual styling.
+───────────────────────────────────────────────────────────────── */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* ─── Section ───────────────────────────────────────────────────── */
+
+.stack-section {
+  width: 100%;
+  padding: 60px 0;
+  background: #0d1117;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ─── Header ────────────────────────────────────────────────────── */
+
+.stack-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 0 16px;
+
+  h2 {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: #e6edf3;
+    letter-spacing: 0.05em;
+    margin: 0 0 12px;
+
+    @media (min-width: 768px) { font-size: 36px; }
+  }
+
+  .header-line {
+    width: 48px;
+    height: 4px;
+    background: linear-gradient(90deg, #7843e9, #58a6ff);
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #8b949e;
+    font-size: 14px;
+    margin: 0;
+    @media (min-width: 768px) { font-size: 16px; }
+  }
+}
+
+/* ─── Ticker wrapper — clips overflow & adds edge fades ─────────── */
+
+.ticker-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding: 6px 0;
+}
+
+.fade-left,
+.fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+
+  @media (min-width: 768px) { width: 140px; }
+}
+
+.fade-left  { left:  0; background: linear-gradient(to right, #0d1117 0%, transparent 100%); }
+.fade-right { right: 0; background: linear-gradient(to left,  #0d1117 0%, transparent 100%); }
+
+/* ─── Scrolling track ───────────────────────────────────────────── */
+
+.ticker-track {
+  display: flex;           /* pills in one horizontal line */
+  flex-direction: row;
+  flex-wrap: nowrap;       /* NEVER wrap to a second line */
+  gap: 16px;
+  width: max-content;      /* grow to fit all pills */
+  will-change: transform;  /* hint browser to use GPU layer */
+}
+
+/* ─── Individual pill ───────────────────────────────────────────── */
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 40px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: default;
+  transition: border-color 0.25s ease,
+              background   0.25s ease,
+              transform    0.25s ease;
+
+  &:hover {
+    border-color: #7843e9;
+    background: rgba(120, 67, 233, 0.08);
+    transform: translateY(-3px);
+  }
+
+  span {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: #c9d1d9;
+    letter-spacing: 0.03em;
+
+    @media (min-width: 768px) { font-size: 14px; }
+  }
+}
+
+.tech-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

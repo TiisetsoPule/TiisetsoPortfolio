@@ -1,19 +1,45 @@
-<mat-toolbar class="toolB flex gap1em">
-    <span></span>
-    <div class="leftSide test gap05em" fxLayout="row" fxLayoutAlign="center  center" hover-class="test">
-        <div class="pic flex center-center">
-            <img src="../../../assets/Images/profile-pic-8.png" alt="">
-        </div>
-        <div class="name flex center-center">
-            <p class="T">Tiisetso Pule</p>
-        </div>
-    </div>
-    <span class="flex1"></span>
-    <div class="rightSide flex gap4em" *ngFor="let menu of menuItems">
-        <div class="menu"><p><a (click)="scrollInToView(menu.id)">{{menu.label | uppercase}}</a></p></div>
-    </div>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
- </mat-toolbar>
+<mat-toolbar class="main-toolbar">
+
+  <!-- Logo -->
+  <span class="toolbar-logo">TP.</span>
+
+  <!-- Spacer -->
+  <span class="toolbar-spacer"></span>
+
+  <!-- Desktop nav links -->
+  <nav class="desktop-nav">
+    <a *ngFor="let item of items" class="nav-link" href="#{{ item.toLowerCase() }}">
+      {{ item }}
+    </a>
+  </nav>
+
+  <!-- Mobile hamburger button -->
+  <button
+    mat-icon-button
+    class="hamburger-btn"
+    (click)="toggleMenu()"
+    aria-label="Toggle menu"
+  >
+    <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
+  </button>
+
+</mat-toolbar>
+
+<!-- Mobile dropdown — sits just below the toolbar -->
+<div class="mobile-dropdown" [class.open]="menuOpen">
+  <a
+    *ngFor="let item of items"
+    class="dropdown-link"
+    href="#{{ item.toLowerCase() }}"
+    (click)="closeMenu()"
+  >
+    {{ item }}
+  </a>
+</div>
+
+<!-- Backdrop — closes menu when tapping outside -->
+<div
+  class="backdrop"
+  [class.visible]="menuOpen"
+  (click)="closeMenu()"
+></div>

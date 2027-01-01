@@ -3,49 +3,38 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MaterialModule } from './modules/material/material.module';
 import { ToolbarComponent } from './components/toolbar/toolbar.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MaterialModule } from './material/material.module';
 import { HomeComponent } from './components/home/home.component';
+import { CodeCardComponent } from './components/code-card/code-card.component';
+import { ContactFormComponent } from './components/contact-form/contact-form.component';
+import { MatFormField, MatFormFieldModule } from '@angular/material/form-field';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { SkillsComponent } from './components/skills/skills.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import { AboutMeComponent } from './components/about-me/about-me.component';
 import { ProjectsComponent } from './components/projects/projects.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { MatDividerModule } from '@angular/material/divider';
-import { ContactComponent } from './components/contact/contact.component';
-import { CaseStudyComponent } from './components/case-study/case-study.component';
-import { CaseComponent } from './components/case/case.component';
-import { HttpClientModule } from '@angular/common/http';
-import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { PopupComponent } from './components/popup/popup.component';
-import { NgChartsModule } from 'ng2-charts';
-import { ChartComponent } from './components/chart/chart.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     ToolbarComponent,
     HomeComponent,
-    AboutMeComponent,
-    ProjectsComponent,
-    FooterComponent,
-    ContactComponent,
-    CaseStudyComponent,
-    CaseComponent,
-    PopupComponent,
-    ChartComponent
+    CodeCardComponent,
+    ContactFormComponent,
+    SkillsComponent,
+    ProjectsComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
     MaterialModule,
-    FlexLayoutModule,
-    MatDividerModule,
-    HttpClientModule,
-    FormsModule,
+    MatFormFieldModule,
     ReactiveFormsModule,
-    NgChartsModule,
+    MatInputModule,
+    FlexLayoutModule
   ],
   providers: [],
   bootstrap: [AppComponent]

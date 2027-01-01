@@ -1,4 +1,14 @@
+// export const environment = {
+//   production: false,
+//   apiUrl: 'http://localhost:3000/api'
+// };
+
 export const environment = {
-    production: true,
-    nodeAppUrl: 'http://live-environment:3000'
+  production: false,
+  emailJs: {
+    publicKey:  'Ckb3mMEKPgfWuA1Yc',   // Account → API Keys
+    serviceId:  'service_2swqma7',   // Email Services tab
+    templateId: 'template_p3q74pi',  // Email Templates tab
+  }
 };
+
