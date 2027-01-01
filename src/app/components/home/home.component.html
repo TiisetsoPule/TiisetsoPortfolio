@@ -1,44 +1,25 @@
 <app-toolbar></app-toolbar>
-<div class="mainContainer flex center-center" id="home">
-    <div class="middle flex aic column" *ngFor="let project of projectsScroll">
-        <div class="sidebar flex gap1em " fxLayout="column" fxLayoutAlign="space-around center">
-            <div class="socialLogo gap1em flex center-center" fxLayout="column" fxLayoutAlign="space-around center">
-                <a href="http://www.linkedin.com/in/tiisetso-pule-53a597217" class="flex center-center">
-                    <img src="../../../assets/Images/linkedin_3536569.png" alt="" >
-                </a>
-                <a href="" class="flex center-center">
-                    <img src="../../../assets/Images/twitter_2111738.png" alt="" class="flex center-center">
-                </a>
-                <a href="https://www.youtube.com/channel/UCLR1PrleoLL-qF2Q_ows6AQ" class="flex center-center">
-                    <img src="../../../assets/Images/youtube_1384028.png" alt="">
-                </a>
-                <a href="https://github.com/TiisetsoPule" class="flex center-center">
-                    <img src="../../../assets/Images/github.png" alt="" >
-                </a>
-                <a href="" class="flex center-center">
-                    <img src="../../../assets/Images/open-book.png" alt="" >
-                </a>
-            </div>
+<div class="main-container flex center-center grey-color">
+    <div class="banner">
+
+        <!-- Left: text content -->
+        <div class="banner__left">
+            <h4 class="mb0">Hello! I'm</h4>
+            <h1>Tiisetso <span class="primary-purple">Pule</span></h1>
+            <h2 class="mt0">Full-Stack Developer</h2>
+            <p class="mt0">I build scalable, performant web applications using the MEAN stack. Passionate about clean architecture
+                and great user experiences.</p>
+                <div class="buttons gap2em flex">
+                    <button mat-raised-button color="primary" class="purple-btn">Contact Me</button>
+                    <button mat-raised-button color="primary" class="purple-btn">View Projects</button>
+
+                </div>
         </div>
-        <h1 class="mt0 p0">HEY, I'M TIISETSO PULE</h1>
-        <p class="textCenter mt0">A Result-Oriented Web Developer building and managing Websites and Web <br>
-            Applications that leads to the success of the overall product</p>
-        <button class="btnPurple" mat-flat-button (click)="scrollInToView(project.id)">PROJECTS</button>
-    </div>
-    <div class="chatBot gap1em" fxLayout="row" fxLayoutAlign="center center">
-        <div class="left flex center-center">
-            <p class="flex textCenter ">Chat with me</p>
-            <mat-icon>waving_hand</mat-icon>
-        </div>
-        <div class="right flex center-center">
-            <button mat-fab color="primary" class="icon-button">
-                <mat-icon class="default-icon">chat_bubble</mat-icon>
-                <mat-icon class="hover-icon">edit</mat-icon>
-            </button>
-        </div>
+
+        <!-- Right: code card -->
+        <app-code-card></app-code-card>
+
     </div>
 </div>
-<app-about-me id="about"></app-about-me>
-<div id="projects"><app-projects></app-projects></div>
-<app-contact id="contact"></app-contact>
-<app-footer id="projects"></app-footer>
+<app-skills></app-skills>
+<app-contact-form></app-contact-form>

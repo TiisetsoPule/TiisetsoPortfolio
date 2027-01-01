@@ -1,0 +1,33 @@
+<section class="stack-section">
+
+  <div class="stack-header">
+    <h2>Tech Stack</h2>
+    <div class="header-line"></div>
+    <p>Technologies I work with</p>
+  </div>
+
+  <!-- Row 1: scrolls LEFT -->
+  <div class="ticker-wrapper">
+    <div class="fade-left"></div>
+    <div class="fade-right"></div>
+    <div class="ticker-track" #rowLeft>
+      <div class="tech-pill" *ngFor="let tech of rowOneDouble">
+        <img [src]="tech.icon" [alt]="tech.name" class="tech-icon" />
+        <span>{{ tech.name }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: scrolls RIGHT -->
+  <div class="ticker-wrapper">
+    <div class="fade-left"></div>
+    <div class="fade-right"></div>
+    <div class="ticker-track" #rowRight>
+      <div class="tech-pill" *ngFor="let tech of rowTwoDouble">
+        <img [src]="tech.icon" [alt]="tech.name" class="tech-icon" />
+        <span>{{ tech.name }}</span>
+      </div>
+    </div>
+  </div>
+
+</section>

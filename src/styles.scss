@@ -5,6 +5,25 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 @import url('https://fonts.googleapis.com/css2?family=Aladin&family=Creepster&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
 
+.primary-purple-bg{
+    background-color: #7843E9;
+}
+
+.primary-purple{
+    color: #7843E9;
+}
+
+.secondary-purple-bg{
+    background-color: #885de7ad;
+}
+
+.secondary-purple{
+    color: #885de7ad;
+}
+
+.grey-color{
+    color: #34445a;
+}
 // Sizes
 .fullHeight{
     height: 100%;
@@ -19,7 +38,8 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 }
 
 .halfWidth{
-    height: 50%;
+    width: 50%;
+    background-color: red;
 }
 // Flex
 .flex{
@@ -80,7 +100,21 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
     margin-top: 0;
 }
 
+.mb0{
+    margin-bottom: 0;
+}
+
 // padding
 .p0{
     padding: 0;
 }
+
+// @keyframes ticker-left {
+//   0%   { transform: translateX(0); }
+//   100% { transform: translateX(-50%); }
+// }
+ 
+// @keyframes ticker-right {
+//   0%   { transform: translateX(-50%); }
+//   100% { transform: translateX(0); }
+// }

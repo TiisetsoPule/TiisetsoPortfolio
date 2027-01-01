@@ -1,0 +1,72 @@
+<div class="scene">
+  <div class="card">
+
+    <!-- Title bar -->
+    <div class="titlebar">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="filename">deverloper<span>.ts</span></div>
+      <div class="lang-badge">TS</div>
+    </div>
+
+    <!-- Code lines -->
+    <div class="code-area">
+      <div
+        *ngFor="let line of codeLines; let i = index"
+        class="line"
+        [class.visible]="visibleLines[i]"
+      >
+        <span class="line-num">{{ line.num }}</span>
+        <span class="line-content">
+          <!-- Regular code parts -->
+          <ng-container *ngIf="line.num !== 9">
+            <span
+              *ngFor="let part of line.parts"
+              [ngClass]="part.cssClass"
+            >{{ part.text }}</span>
+          </ng-container>
+
+          <!-- Line 9: typewriter passion line -->
+          <ng-container *ngIf="line.num === 9">
+            <span
+              *ngFor="let part of line.parts"
+              [ngClass]="part.cssClass"
+            >{{ part.text }}</span>
+            <span class="code-string">
+              "<span class="typed-passion">{{ typedPassion }}</span><span
+                class="cursor"
+                [style.opacity]="cursorVisible ? 1 : 0"
+              >|</span>"
+            </span>
+          </ng-container>
+        </span>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Loaded modules -->
+    <!-- <div class="modules-row">
+      <div class="module-label">loaded_modules:</div>
+      <span
+        *ngFor="let mod of modules"
+        class="module-tag"
+        [ngClass]="mod.cssClass"
+      >{{ mod.label }}</span>
+    </div> -->
+
+    <!-- Footer -->
+    <div class="footer-bar">
+      <div class="status-left">
+        <span class="status-dot"></span>
+        <span class="status-text">Run Profile</span>
+      </div>
+      <button class="run-btn">&#9654; Execute</button>
+    </div>
+
+  </div>
+</div>

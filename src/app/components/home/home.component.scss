@@ -1,154 +1,62 @@
-.mainContainer {
-    height: calc(140vh - 87px);
-    background-image: url(../../../assets/Images/main-bg.svg);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    position: relative;
-
-    .middle {
-        height: 35%;
-        width: 100%;
-        position: relative;
-
-        .sidebar {
-            background-color: white;
-            width: 5%;
-            height: 100%;
-            position: absolute;
-            left: 0;
-            padding: 5px;
-
-            .socialLogo {
-                position: absolute;
-                height: 80%;
-                width: 80%;
-
-                :hover {
-                    background-color: rgba(120, 67, 233, 0.2);
-                    height: 100%;
-                }
-                a{
-                    height: 80%;
-                    width: 100%;
-
-                    img {
-                        height: 80%;
-                        width: 55%;
-                    }
-                }
-
-                
-                
-            }
-
-        }
-
-        h1 {
-            font-weight: bolder;
-            font-size: 50px;
-        }
-
-        p {
-            font-size: 18px;
-        }
-
-        .btnPurple {
-            font-weight: bold;
-            font-size: 17px;
-            background-color: #7843E9;
-            color: white;
-            height: 50px;
-            width: 200px;
-            box-shadow: 0 5px 15px 0 rgb(0 0 0 / 45%);
-            // transition: transform .3s;
-            margin-top: 2em;
-        }
-
-    }
-
-    .chatBot {
-        width: 17%;
-        height: calc(100vh - 87px - 72%);
-        position: fixed;
-        right: 43px;
-        bottom: 49px;
-        z-index: 1;
-
-        .left{
-            background-color: white;
-            height: 60%;
-            width: 70%;
-            border-radius: 7px;
-            box-shadow: 10px 10px 18px #888888;
-
-            :hover{
-                cursor: pointer;
-            }
-            mat-icon{
-                color: yellow;
-            }
-        }
-
-        .right{
-            // background-color: pink;
-            height: 100%;
-            width: 30%;
-
-            .icon-button:hover .default-icon{
-                    display: none;
-
-            }
-
-            .icon-button{
-                background-color :#7843E9;
-            }
-
-            .icon-button{
-
-                .hover-icon{
-                    display: none;
-                }
-            }
-
-            .icon-button:hover{
-                background-color: white;
-
-                .hover-icon{
-                    display: block;
-                    color: #03a9f4;
-                }
-            }
-            
-
-            button{
-                height: 80%;
-                width: 80%;
-            }
-        }
-    }
+.main-container{
+    background-color: #c4acf541;
 }
 
-// .socialLogo:hover{
-//     background-color: red;
-// }
-
-/* For screens less than 600 pixels wide */
-//  @media screen and (max-width: 600px) {
-//      .sidebar {
-//        display: none;
-//      }
-//    }
-   @media screen and (max-width: 600px) {
-    .sidebar {
-        display: none;
-    }
+.banner {
+  width: 80%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  gap: 40px;
 }
 
+.banner__left {
+  flex: 1 1 0;          /* take up equal share of available space */
+  min-width: 0;         /* prevent flex blowout on small screens */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
 
-// @media only screen and (min-width: 600px) {
-//     .sidebar {
-//         display: none;
-//       }
-//   } 
-  
+/* app-code-card sits on the right and also takes an equal share */
+app-code-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Mobile: stack vertically ───────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .banner {
+    flex-direction: column;
+    padding: 80px 20px 40px;
+    gap: 32px;
+  }
+
+  .banner__left,
+  app-code-card {
+    flex: unset;
+    width: 100%;
+  }
+
+  .banner__left {
+    text-align: center;
+    align-items: center;
+  }
+}
+
+.purple-btn{
+  background-color: #7843E9 !important;
+  color: white !important;
+}
+
+h1{
+  font-size: 60px;
+}
